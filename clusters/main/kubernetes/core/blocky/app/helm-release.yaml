@@ -74,6 +74,6 @@ spec:
     dependencies:
       postgresql:
         enabled: false
-        depconfig:
+        depconfig: # necessary to avoid some helm templating issue with grafana?
           creds:
             plainhost: "dummy"
