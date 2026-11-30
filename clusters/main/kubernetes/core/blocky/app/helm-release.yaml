@@ -71,6 +71,9 @@ spec:
       datasource:
         enabled: false
 
+    metrics:
+      grafana:
+        enabled: false
     dependencies:
       postgresql:
         enabled: false
