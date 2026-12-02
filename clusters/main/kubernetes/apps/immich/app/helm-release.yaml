@@ -82,6 +82,13 @@ spec:
           machinelearning:
             machinelearning:
               mountPath: /.cache
+      mlanotherothercache:
+        enabled: true
+        type: emptyDir
+        targetSelector:
+          machinelearning:
+            machinelearning:
+              mountPath: /cache
       library:
         type: nfs
         server: ${NFS_HOST}
