@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: vaultwarden
-      version: 31.1.4
+      version: 32.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -33,19 +33,22 @@ spec:
         bucket: "talos-cnpg-backups"
         encrKey: ${AWS_ENCRYPTION_KEY}
         path: ""
-    cnpg:
-      main:
-        cluster:
-          instances: 1
-          singleNode: true
-        mode: standalone
-        backups:
-          enabled: true
-          credentials: aws
-          revision: "2"
-        recovery:
-          method: object_store
-          credentials: aws
+    dependencies:
+      postgresql:
+        enabled: true
+        operator:
+          pgVersion: 16
+          cluster:
+            instances: 1
+            singleNode: true
+          mode: standalone
+          backups:
+            enabled: true
+            credentials: aws
+            revision: "2"
+          recovery:
+            method: object_store
+            credentials: aws
     ingress:
       main:
         enabled: true
