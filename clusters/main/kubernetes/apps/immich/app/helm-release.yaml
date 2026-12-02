@@ -38,8 +38,8 @@ spec:
     dependencies:
       postgresql:
         enabled: true
-        pgVersion: 16
         operator:
+          pgVersion: 16
           cluster:
             instances: 1
             singleNode: true
