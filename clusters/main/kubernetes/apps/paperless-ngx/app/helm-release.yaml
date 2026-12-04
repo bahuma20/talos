@@ -39,7 +39,6 @@ spec:
         depconfig:
           password: "${PAPERLESS_POSTGRES_PASSWORD}"
         operator:
-          pgVersion: 16
           cluster:
             instances: 1
             singleNode: true
