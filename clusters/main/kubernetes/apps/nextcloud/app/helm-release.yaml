@@ -41,7 +41,6 @@ spec:
         depconfig:
           password: "${NEXTCLOUD_POSTGRES_PASSWORD}"
         operator:
-          pgVersion: 16
           cluster:
             instances: 1
             singleNode: true
