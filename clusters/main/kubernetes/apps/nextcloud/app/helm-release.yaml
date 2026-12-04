@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: nextcloud
-      version: 49.2.15
+      version: 50.0.2
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -35,6 +35,25 @@ spec:
         bucket: "talos-cnpg-backups"
         encrKey: ${AWS_ENCRYPTION_KEY}
         path: ""
+    dependencies:
+      postgresql:
+        enabled: true
+        depconfig:
+          password: "${NEXTCLOUD_POSTGRES_PASSWORD}"
+        operator:
+          pgVersion: 16
+          cluster:
+            instances: 1
+            singleNode: true
+          mode: standalone
+          backups:
+            enabled: true
+            credentials: aws
+            revision: "6"
+            retentionPolicy: "2d"
+          recovery:
+            method: object_store
+            credentials: aws
     cnpg:
       main:
         password: "${NEXTCLOUD_POSTGRES_PASSWORD}"
@@ -50,9 +69,6 @@ spec:
         recovery:
           method: object_store
           credentials: aws
-#    workload:
-#      main:
-#        replicas: 0
     ingress:
       main:
         enabled: true
@@ -113,35 +129,6 @@ spec:
               enabled: true
             dest:
               enabled: false
-#    cronjobs:
-#      - name: nextcloud-cron
-#        enabled: true
-#        schedule: "*/5 * * * *"
-#        cmd:
-#          - echo "Running [php -f /var/www/html/cron.php] ..."
-#          - php -f /var/www/html/cron.php
-#          - echo "Finished [php -f /var/www/html/cron.php]"
-#      - name: preview-cron
-#        enabled: "{{ .Values.nextcloud.previews.cron }}"
-#        schedule: "{{ .Values.nextcloud.previews.schedule }}"
-#        cmd:
-#          - echo "Running [occ preview:pre-generate] ..."
-#          - occ preview:pre-generate
-#          - echo "Finished [occ preview:pre-generate]"
-#      - name: delete-signal-in-trash
-#        enabled: true
-#        schedule: "30 * * * *"
-#        cmd:
-#          - 'URL="https://cloud.noitl.space"'
-#          - 'USER="bahuma20"'
-#          - PASS="${NEXTCLOUD_APP_PASSWORD}"
-#          - 'TRASH_URL="$URL/remote.php/dav/trashbin/$USER/trash"'
-#          - 'curl -s -u "$USER:$PASS" -X PROPFIND "$TRASH_URL" | \'
-#          - grep -o '<d:href>[^<]*signal-[^<]*</d:href>' | \
-#          - sed 's/<d:href>\(.*\)<\/d:href>/\1/' | \
-#          - while read -r href; do
-#          - curl -s -u "$USER:$PASS" -X DELETE "$URL$href"
-#          - done
     resources:
       limits:
         cpu: 4
