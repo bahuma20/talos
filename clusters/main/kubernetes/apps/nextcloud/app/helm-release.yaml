@@ -54,21 +54,6 @@ spec:
           recovery:
             method: object_store
             credentials: aws
-    cnpg:
-      main:
-        password: "${NEXTCLOUD_POSTGRES_PASSWORD}"
-        cluster:
-          instances: 1
-          singleNode: true
-        mode: standalone
-        backups:
-          enabled: true
-          credentials: aws
-          revision: "6"
-          retentionPolicy: "2d"
-        recovery:
-          method: object_store
-          credentials: aws
     ingress:
       main:
         enabled: true
