@@ -92,6 +92,7 @@ spec:
               env:
                 DT_ENV: selfhosted
                 DT_SQLITE_PATH: /donetick-data/donetick.db
+                DT_SERVER_SERVE_FRONTEND: true
                 DT_IS_USER_CREATION_DISABLED: true
                 DT_OAUTH2_REDIRECT_URL: "https://donetick.base.noitl.space/auth/oauth2"
                 DT_OAUTH2_AUTH_URL: https://cloud.noitl.space/apps/oidc/authorize
