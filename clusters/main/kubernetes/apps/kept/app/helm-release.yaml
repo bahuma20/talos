@@ -18,7 +18,7 @@ spec:
     TZ: Europe/Berlin
     image:
       repository: ghcr.io/ericerkz/kept
-      tag: 1.9.11@sha256:26f839e4378d294eddd7486925b037c70bad41ae8925d326734f804bc4395a21
+      tag: 1.9.12@sha256:58d1a007863bc1c87acdc7cab198d3ccd2d2c6507ee7ff405338ccf9a16e0054
     credentials:
       b2:
         type: s3
